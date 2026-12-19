@@ -41,7 +41,8 @@ footer{text-align:center;padding:25px;color:#91a0b5}
 <p>Choose a tool above to get started.</p>
 <textarea id="topic" rows="4" placeholder="Enter your video topic..."></textarea>
 <button onclick="generate()">Create Project</button>
-<p id="result"></p>
+<p id="result" role="status" aria-live="polite"></p>
+<div id="scriptOutput" class="card" hidden style="margin-top:15px;white-space:pre-wrap;line-height:1.6"></div>
 </section>
 </main>
 <footer>YouTube AI Agent Pro · Version 1.0</footer>
@@ -50,9 +51,26 @@ function show(name){
 document.getElementById('result').innerText=name.toUpperCase()+' workspace selected. Enter your video topic.';
 document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
 }
-function generate(){
+async function generate(){
 const topic=document.getElementById('topic').value.trim();
-document.getElementById('result').innerText=topic?'Project topic saved in this session: '+topic:'Please enter a video topic first.';
+const status=document.getElementById('result');
+const output=document.getElementById('scriptOutput');
+if(!topic){status.innerText='कृपया पहले वीडियो का विषय लिखें।';output.hidden=true;return;}
+status.innerText='Gemini से हिंदी स्क्रिप्ट बनाई जा रही है...';
+output.hidden=true;
+const button=document.querySelector('#workspace button');
+button.disabled=true;
+button.textContent='Generating...';
+try{
+const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic})});
+const data=await response.json().catch(()=>({}));
+if(!response.ok) throw new Error(data.error||'स्क्रिप्ट नहीं बन सकी।');
+if(!data.script||!data.script.trim()) throw new Error('Gemini ने खाली स्क्रिप्ट भेजी।');
+output.textContent=data.script;
+output.hidden=false;
+status.innerText='स्क्रिप्ट सफलतापूर्वक बन गई।';
+}catch(error){status.innerText='Error: '+(error.message||'कुछ गलत हुआ।');}
+finally{button.disabled=false;button.textContent='Create Project';}
 }
 </script>
 </body>
