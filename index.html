@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube AI Agent Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a2c;border-bottom:1px solid #263653}
+h1{margin:0;color:#55b9ff;font-size:23px}
+header p{color:#a9b7cb}
+main{padding:20px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#121d31;border:1px solid #263b5d;border-radius:14px;padding:20px}
+.card h3{color:#69c4ff}
+button{background:#087ee5;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:10px 0;background:#091323;color:white;border:1px solid #345071;border-radius:8px}
+section{margin-top:24px}
+footer{text-align:center;padding:25px;color:#91a0b5}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ YouTube AI Agent Pro</h1>
+<p>Your AI-powered YouTube Automation Studio</p>
+</header>
+<main>
+<h2>Welcome to Your AI Studio</h2>
+<div class="grid">
+<div class="card"><h3>📝 Script Generator</h3><p>Create Hindi video scripts.</p><button onclick="show('script')">Open</button></div>
+<div class="card"><h3>🎙️ AI Voice</h3><p>Generate Hindi voiceovers.</p><button onclick="show('voice')">Open</button></div>
+<div class="card"><h3>🎬 Animation Studio</h3><p>Create animated video projects.</p><button onclick="show('animation')">Open</button></div>
+<div class="card"><h3>🖼️ Thumbnail Maker</h3><p>Plan video thumbnails.</p><button onclick="show('thumbnail')">Open</button></div>
+<div class="card"><h3>📺 YouTube Upload</h3><p>Prepare video publishing.</p><button onclick="show('upload')">Open</button></div>
+<div class="card"><h3>⚙️ Settings</h3><p>Configure your AI studio.</p><button onclick="show('settings')">Open</button></div>
+</div>
+<section class="card" id="workspace">
+<h2>AI Workspace</h2>
+<p>Choose a tool above to get started.</p>
+<textarea id="topic" rows="4" placeholder="Enter your video topic..."></textarea>
+<button onclick="generate()">Create Project</button>
+<p id="result"></p>
+</section>
+</main>
+<footer>YouTube AI Agent Pro · Version 1.0</footer>
+<script>
+function show(name){
+document.getElementById('result').innerText=name.toUpperCase()+' workspace selected. Enter your video topic.';
+document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
+}
+function generate(){
+const topic=document.getElementById('topic').value.trim();
+document.getElementById('result').innerText=topic?'Project topic saved in this session: '+topic:'Please enter a video topic first.';
+}
+</script>
+</body>
+</html>
