@@ -1,77 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube AI Agent Pro</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Animation Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#111a2c;border-bottom:1px solid #263653}
-h1{margin:0;color:#55b9ff;font-size:23px}
-header p{color:#a9b7cb}
-main{padding:20px;max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#121d31;border:1px solid #263b5d;border-radius:14px;padding:20px}
-.card h3{color:#69c4ff}
-button{background:#087ee5;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
-input,textarea{width:100%;padding:12px;margin:10px 0;background:#091323;color:white;border:1px solid #345071;border-radius:8px}
-section{margin-top:24px}
-footer{text-align:center;padding:25px;color:#91a0b5}
+:root{--bg:#080d18;--panel:#111b2d;--line:#263955;--blue:#52b8ff;--muted:#a7b5ca;--green:#57d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:Inter,Arial,sans-serif}
+header{padding:18px 22px;background:#0d1626;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;color:var(--blue)}.tag{font-size:12px;color:var(--green);border:1px solid #28664f;border-radius:30px;padding:6px 10px}
+main{max-width:1400px;margin:auto;padding:22px}.intro{margin-bottom:20px}.intro p,.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}.side,.panel,.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.side{padding:14px;height:max-content}.nav{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#dce8f7;border:1px solid transparent;padding:11px;border-radius:9px}.nav.active,.nav:hover{background:#172943;border-color:#31577d}
+.panel{padding:20px}.panel h2{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;color:#c7d5e8;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;background:#091323;color:white;border:1px solid #345071;border-radius:8px;font:inherit}
+textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.primary{background:#087ee5;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:700;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.55;cursor:wait}.status{color:var(--green);min-height:22px;margin:12px 0}.output{white-space:pre-wrap;line-height:1.65;background:#091323;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.scene{padding:14px;margin:10px 0;background:#0a1424;border:1px solid var(--line);border-radius:10px}.scene h3{color:var(--blue);margin:0 0 8px}.scene p{margin:6px 0;color:#d3deec}.chip{display:inline-block;padding:5px 8px;border-radius:20px;background:#1b2c43;color:#b9dfff;font-size:12px;margin:3px}
+.notice{border-left:3px solid #e8b45b;background:#241f17;padding:12px;color:#f2d9a8;border-radius:6px;margin-top:14px;font-size:13px}
+.hidden{display:none}.full{grid-column:1/-1}footer{text-align:center;color:#71839c;padding:25px}
+@media(max-width:760px){main{padding:13px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}.grid,.row{grid-template-columns:1fr}.panel{padding:15px}}
 </style>
 </head>
 <body>
-<header>
-<h1>⚡ YouTube AI Agent Pro</h1>
-<p>Your AI-powered YouTube Automation Studio</p>
-</header>
+<header><div class="brand">✦ Hindi Animation Studio</div><span class="tag">GEMINI CONNECTED · PHASE 1</span></header>
 <main>
-<h2>Welcome to Your AI Studio</h2>
-<div class="grid">
-<div class="card"><h3>📝 Script Generator</h3><p>Create Hindi video scripts.</p><button onclick="show('script')">Open</button></div>
-<div class="card"><h3>🎙️ AI Voice</h3><p>Generate Hindi voiceovers.</p><button onclick="show('voice')">Open</button></div>
-<div class="card"><h3>🎬 Animation Studio</h3><p>Create animated video projects.</p><button onclick="show('animation')">Open</button></div>
-<div class="card"><h3>🖼️ Thumbnail Maker</h3><p>Plan video thumbnails.</p><button onclick="show('thumbnail')">Open</button></div>
-<div class="card"><h3>📺 YouTube Upload</h3><p>Prepare video publishing.</p><button onclick="show('upload')">Open</button></div>
-<div class="card"><h3>⚙️ Settings</h3><p>Configure your AI studio.</p><button onclick="show('settings')">Open</button></div>
-</div>
-<section class="card" id="workspace">
-<h2>AI Workspace</h2>
-<p>Choose a tool above to get started.</p>
-<textarea id="topic" rows="4" placeholder="Enter your video topic..."></textarea>
-<button onclick="generate()">Create Project</button>
-<p id="result" role="status" aria-live="polite"></p>
-<div id="scriptOutput" class="card" hidden style="margin-top:15px;white-space:pre-wrap;line-height:1.6"></div>
+<div class="intro"><h1>अपनी कहानी को animated video में बदलें</h1><p>Hindi stories · Indian village world · 2D cartoon / 3D-like look · YouTube Shorts & long videos</p></div>
+<div class="layout">
+<aside class="side">
+<button class="nav active" data-tab="create">✦ नया प्रोजेक्ट</button>
+<button class="nav" data-tab="script">✎ Script & Storyboard</button>
+<button class="nav" data-tab="characters">♙ Characters</button>
+<button class="nav" data-tab="assets">▧ Backgrounds & Assets</button>
+<button class="nav" data-tab="timeline">▤ Timeline & Preview</button>
+<button class="nav" data-tab="voice">♫ Hindi Voice</button>
+<button class="nav" data-tab="publish">▶ YouTube Publish</button>
+<button class="nav" data-tab="settings">⚙ Settings</button>
+</aside>
+<div>
+<section class="panel tab" id="create">
+<h2>नया वीडियो प्रोजेक्ट</h2><p class="muted">पहले कहानी और वीडियो का format तय करें।</p>
+<label>वीडियो का विषय / कहानी</label><textarea id="topic" placeholder="जैसे: बिहार के गाँव में एक गरीब किसान और जादुई आम का पेड़..."></textarea>
+<div class="row"><div><label>वीडियो Format</label><select id="format"><option value="9:16">YouTube Shorts · 9:16</option><option value="16:9">YouTube Long · 16:9</option></select></div><div><label>Duration</label><select id="duration"><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option><option value="180">3 मिनट</option><option value="300">5 मिनट</option></select></div></div>
+<label>Animation Style</label><select id="style"><option>2D cartoon with cinematic 3D-like depth</option><option>Colorful 2D Indian cartoon</option><option>3D animated family film look</option></select>
+<button class="primary" id="makeStoryboard">Generate Hindi Script + Storyboard</button><p class="status" id="status" role="status"></p>
+<div id="storyOutput" hidden></div>
+<div class="notice">अभी Gemini से script और scene plan बनता है। असली moving animation, voice audio, MP4 rendering और YouTube upload अगली integration stages हैं; ये buttons अभी चालू होने का दावा नहीं करते।</div>
 </section>
-</main>
-<footer>YouTube AI Agent Pro · Version 1.0</footer>
+<section class="panel tab hidden" id="script"><h2>Script & Storyboard</h2><p class="muted">नया प्रोजेक्ट बनाकर यहाँ scene-wise कहानी देखें।</p><div id="scriptPanel" class="muted">अभी कोई storyboard नहीं बना है।</div></section>
+<section class="panel tab hidden" id="characters"><h2>Character Library</h2><p>अगले चरण में character reference sheets और same-look continuity जोड़ेंगे।</p><span class="chip">Character consistency · Planned</span><span class="chip">Expressions · Planned</span><span class="chip">Lip sync · Planned</span></section>
+<section class="panel tab hidden" id="assets"><h2>Backgrounds & Assets</h2><p>गाँव, खेत, आम का पेड़, घर, बाजार और props की asset library अगली stage में जोड़ी जाएगी।</p><span class="chip">Indian village pack · Planned</span><span class="chip">AI image generation · Planned</span></section>
+<section class="panel tab hidden" id="timeline"><h2>Timeline & Preview</h2><p>Scene timeline, audio tracks, transitions और video preview अभी implementation के अगले चरण में हैं।</p><span class="chip">Scene tracks · Planned</span><span class="chip">MP4 export · Planned</span></section>
+<section class="panel tab hidden" id="voice"><h2>Hindi Voice Studio</h2><p>Voice provider connect होने के बाद narration, dialogue और lip-sync audio controls आएँगे।</p><span class="chip">Hindi narration · Planned</span><span class="chip">Music & SFX · Planned</span></section>
+<section class="panel tab hidden" id="publish"><h2>YouTube Publish</h2><p>YouTube OAuth permission और channel connection के बाद upload/schedule सुविधा जोड़ी जाएगी। अभी channel से कोई upload नहीं होगा।</p><span class="chip">OAuth connection required</span><span class="chip">Scheduled upload · Planned</span></section>
+<section class="panel tab hidden" id="settings"><h2>Studio Settings</h2><p>Gemini API key Vercel Environment Variables में Secret के रूप में रखो। इसे chat में कभी मत भेजना।</p><span class="chip">Backend: Vercel Functions</span><span class="chip">AI: Gemini API</span><span class="chip">No Railway</span></section>
+</div></div></main><footer>Hindi Animation Studio · Built for original Hindi storytelling</footer>
 <script>
-function show(name){
-document.getElementById('result').innerText=name.toUpperCase()+' workspace selected. Enter your video topic.';
-document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(btn.dataset.tab).classList.remove('hidden');
+}));
+let lastStoryboard=null;
+const statusEl=document.getElementById('status'),out=document.getElementById('storyOutput'),scriptPanel=document.getElementById('scriptPanel');
+document.getElementById('makeStoryboard').addEventListener('click',async()=>{
+ const topic=document.getElementById('topic').value.trim();if(!topic){statusEl.textContent='पहले अपनी कहानी का विषय लिखें।';return;}
+ const btn=document.getElementById('makeStoryboard');btn.disabled=true;btn.textContent='AI कहानी बना रहा है...';statusEl.textContent='Gemini से script और scenes तैयार हो रहे हैं...';out.hidden=true;
+ try{
+  const response=await fetch('/api/storyboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,duration:document.getElementById('duration').value,format:document.getElementById('format').value,style:document.getElementById('style').value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Storyboard नहीं बन पाया');
+  lastStoryboard=data.storyboard;renderStoryboard(lastStoryboard);statusEl.textContent='Script और storyboard तैयार हैं।';out.hidden=false;scriptPanel.innerHTML=out.innerHTML;
+ }catch(e){statusEl.textContent='Error: '+e.message;}
+ finally{btn.disabled=false;btn.textContent='Generate Hindi Script + Storyboard';}
+});
+function renderStoryboard(s){
+ let html='<div class="output"><h2>'+esc(s.title||'आपकी कहानी')+'</h2><p>'+esc(s.logline||'')+'</p>';
+ html+='<h3>Characters</h3>';
+ (s.characters||[]).forEach(c=>html+='<div class="scene"><b>'+esc(c.name)+'</b><p>'+esc(c.description)+'</p></div>');
+ html+='<h3>Scene Breakdown</h3>';
+ (s.scenes||[]).forEach(sc=>html+='<div class="scene"><h3>Scene '+esc(sc.scene)+' · '+esc(sc.duration_seconds)+' sec</h3><p><b>Visual:</b> '+esc(sc.visual)+'</p><p><b>Camera:</b> '+esc(sc.camera)+'</p><p><b>Action:</b> '+esc(sc.action)+'</p><p><b>Dialogue:</b> '+esc(sc.dialogue)+'</p><p><b>Sound:</b> '+esc(sc.sound)+'</p><p><b>Image prompt:</b> '+esc(sc.image_prompt)+'</p></div>');
+ html+='</div>';out.innerHTML=html;
 }
-async function generate(){
-const topic=document.getElementById('topic').value.trim();
-const status=document.getElementById('result');
-const output=document.getElementById('scriptOutput');
-if(!topic){status.innerText='कृपया पहले वीडियो का विषय लिखें।';output.hidden=true;return;}
-status.innerText='Gemini से हिंदी स्क्रिप्ट बनाई जा रही है...';
-output.hidden=true;
-const button=document.querySelector('#workspace button');
-button.disabled=true;
-button.textContent='Generating...';
-try{
-const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic})});
-const data=await response.json().catch(()=>({}));
-if(!response.ok) throw new Error(data.error||'स्क्रिप्ट नहीं बन सकी।');
-if(!data.script||!data.script.trim()) throw new Error('Gemini ने खाली स्क्रिप्ट भेजी।');
-output.textContent=data.script;
-output.hidden=false;
-status.innerText='स्क्रिप्ट सफलतापूर्वक बन गई।';
-}catch(error){status.innerText='Error: '+(error.message||'कुछ गलत हुआ।');}
-finally{button.disabled=false;button.textContent='Create Project';}
-}
-</script>
-</body>
-</html>
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
